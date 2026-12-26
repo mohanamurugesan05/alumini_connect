@@ -1,7 +1,7 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import UserChangeForm, UserCreationForm
-from .models import User
+from .models import User, AlumniProfile
 
 
 class CustomUserCreationForm(UserCreationForm):
@@ -44,3 +44,8 @@ class CustomUserAdmin(UserAdmin):
             "fields": ("email", "role", "password1", "password2"),
         }),
     )
+@admin.register(AlumniProfile)
+class AlumniProfileAdmin(admin.ModelAdmin):
+    list_display = ('user', 'alumni_type', 'department', 'graduation_year')
+    search_fields = ('user__email', 'department')
+    list_filter = ('alumni_type', 'department', 'graduation_year')    

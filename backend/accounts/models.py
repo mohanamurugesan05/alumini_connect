@@ -1,3 +1,4 @@
+
 from django.contrib.auth.base_user import BaseUserManager
 from django.contrib.auth.models import AbstractUser
 from django.db import models
@@ -11,6 +12,7 @@ class UserManager(BaseUserManager):
             raise ValueError('The email address must be set')
 
         email = self.normalize_email(email).strip().lower()
+
         if extra_fields.get('role') not in self.model.Role.values:
             raise ValueError('A valid platform role must be set')
 
@@ -30,6 +32,7 @@ class UserManager(BaseUserManager):
 
         if extra_fields.get('is_staff') is not True:
             raise ValueError('A superuser must have is_staff=True')
+
         if extra_fields.get('is_superuser') is not True:
             raise ValueError('A superuser must have is_superuser=True')
 
@@ -52,3 +55,30 @@ class User(AbstractUser):
     REQUIRED_FIELDS = ['role']
 
     objects = UserManager()
+
+
+class AlumniProfile(models.Model):
+    class AlumniType(models.TextChoices):
+        ENTREPRENEUR = 'entrepreneur', 'Entrepreneur'
+        EMPLOYED = 'employed', 'Employed'
+        UNEMPLOYED = 'unemployed', 'Unemployed'
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='alumni_profile'
+    )
+
+    alumni_type = models.CharField(
+        max_length=20,
+        choices=AlumniType.choices
+    )
+
+    department = models.CharField(max_length=100)
+    graduation_year = models.PositiveSmallIntegerField()
+
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return f"{self.user.email} - {self.get_alumni_type_display()}"
