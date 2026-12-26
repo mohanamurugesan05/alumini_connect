@@ -1,6 +1,8 @@
 import { BrowserRouter, Link, NavLink, Outlet, Route, Routes, useLocation } from 'react-router-dom'
 import Login from './components/Login'
 import Register from './components/Register'
+import Profile from './components/module2/profile/Profile'
+import Directory from './components/module2/directory/Directory'
 import collegeLogo from './assets/college-logo.jpeg'
 import collegeEmblem from './assets/college-emblem.png'
 import snrLogo from './assets/snr-logo.png'
@@ -119,18 +121,26 @@ function SiteHeader() {
         </Link>
 
         <ul className="nav-links">
-          {navigation.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                end={item.to === '/'}
-                className={({ isActive }) => (isActive ? 'active' : undefined)}
-              >
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
+  {navigation.map((item) => (
+    <li key={item.to}>
+      <NavLink
+        to={item.to}
+        end={item.to === '/'}
+        className={({ isActive }) => (isActive ? 'active' : undefined)}
+      >
+        {item.label}
+      </NavLink>
+    </li>
+  ))}
+
+  <li>
+    <NavLink to="/profile">My Profile</NavLink>
+  </li>
+
+  <li>
+    <NavLink to="/directory">Alumni Directory</NavLink>
+  </li>
+</ul>
 
         <div className="header-right">
           <img className="snr-emblem" src={snrLogo} alt="SNR Trust logo" />
@@ -516,6 +526,8 @@ function App() {
           <Route path="/platform" element={<PlatformPage />} />
           <Route path="/collaboration" element={<CollaborationPage />} />
           <Route path="/login" element={<Login />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/directory" element={<Directory />} />
           <Route path="/register" element={<Register />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
