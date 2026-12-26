@@ -1,0 +1,33 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python caches and generated files
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Django local database and environment files
+db.sqlite3
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# React / Vite dependencies and build output
+node_modules/
+dist/
+
+# IDE and editor temporary files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db

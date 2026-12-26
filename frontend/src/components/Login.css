@@ -1,0 +1,302 @@
+.login-page {
+  width: min(1100px, calc(100% - 64px));
+  margin: 58px auto 70px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #fff;
+  box-shadow: 0 18px 48px rgba(24, 58, 43, 0.08);
+}
+
+.login-brand {
+  padding: 42px clamp(28px, 5vw, 62px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--ivory);
+  background: var(--deep-green);
+}
+
+.college-logo {
+  display: block;
+  width: min(100%, 270px);
+  height: 54px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+.login-brand > h2 {
+  margin: 20px 0 5px;
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.college-location {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.67);
+  font-size: 12px;
+}
+
+.brand-content {
+  max-width: 500px;
+  margin: 48px 0;
+}
+
+.welcome-label {
+  color: #d7c58d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.brand-content h1 {
+  margin: 18px 0;
+  color: var(--ivory);
+  font-family: var(--serif);
+  font-size: clamp(31px, 4vw, 45px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.brand-content h3 {
+  color: #d7c58d;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.brand-content > p {
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.college-details {
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 10px;
+  overflow-wrap: anywhere;
+}
+
+.college-details p + p {
+  margin-top: 6px;
+}
+
+.login-form-section {
+  padding: 42px clamp(25px, 5vw, 58px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 440px;
+}
+
+.login-tag {
+  display: inline-block;
+  padding: 6px 11px;
+  color: var(--forest);
+  background: var(--pale);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.login-heading h1 {
+  margin: 17px 0 7px;
+  color: var(--forest);
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.login-heading p {
+  margin-bottom: 25px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.login-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group label {
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  min-height: 43px;
+  padding: 11px 12px;
+  border: 1px solid rgba(36, 75, 56, 0.2);
+  border-radius: 2px;
+  color: var(--forest);
+  background: #fff;
+  font-size: 12px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--gold);
+  outline: 2px solid rgba(179, 154, 93, 0.18);
+}
+
+.form-group input::placeholder {
+  color: #8b938b;
+}
+
+.password-wrapper {
+  position: relative;
+}
+
+.password-wrapper input {
+  padding-right: 58px;
+}
+
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  border: 0;
+  color: var(--forest);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.remember-option {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.remember-option input {
+  accent-color: var(--forest);
+}
+
+.login-options a,
+.register-section a {
+  color: var(--forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-options a:hover,
+.register-section a:hover {
+  color: var(--gold-deep);
+  text-decoration: underline;
+}
+
+.login-button {
+  min-height: 46px;
+  padding: 12px;
+  border: 0;
+  color: #fff;
+  background: var(--forest);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 180ms ease;
+}
+
+.login-button:hover {
+  background: var(--deep-green);
+}
+
+.login-error {
+  color: #9e352c;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.register-section {
+  margin-top: 23px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.register-section p {
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+.login-footer {
+  margin-top: 26px;
+  color: #8b938b;
+  font-size: 9px;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .login-page {
+    width: min(600px, calc(100% - 40px));
+    grid-template-columns: 1fr;
+  }
+
+  .login-brand {
+    padding: 30px;
+  }
+
+  .brand-content {
+    margin: 28px 0;
+  }
+
+  .login-form-section {
+    padding: 35px 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-page {
+    width: calc(100% - 28px);
+    margin: 28px auto 42px;
+  }
+
+  .login-brand {
+    padding: 25px 22px;
+  }
+
+  .brand-content h1 {
+    font-size: 32px;
+  }
+
+  .brand-content h3 {
+    font-size: 14px;
+  }
+
+  .login-form-section {
+    padding: 28px 22px;
+  }
+
+  .login-heading h1 {
+    font-size: 26px;
+  }
+}
