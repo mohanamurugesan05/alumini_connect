@@ -72,12 +72,34 @@ function Profile() {
         </div>
 
         <button
-          type="button"
-          onClick={() => setIsEditing(!isEditing)}
-          className="edit-button"
-        >
-          {isEditing ? "Cancel" : "Edit Profile"}
-        </button>
+  type="button"
+  onClick={() => {
+    if (isEditing) {
+      setProfile({
+        fullName: "",
+        email: "",
+        phone: "",
+        department: "",
+        degree: "",
+        graduationYear: "",
+        currentStatus: "",
+        company: "",
+        designation: "",
+        skills: "",
+        experience: "",
+        bio: "",
+        careerInterests: "",
+        qualifications: "",
+      });
+      setProfilePhoto(null);
+    }
+
+    setIsEditing(!isEditing);
+  }}
+  className="edit-button"
+>
+  {isEditing ? "Cancel" : "Edit Profile"}
+</button>
       </div>
 
       <form onSubmit={handleSubmit}>
@@ -85,39 +107,44 @@ function Profile() {
           <h2>Personal Information</h2>
 
           <div className="profile-grid">
+              <div className="profile-field">
+  <label>Full Name</label>
+  <input
+    type="text"
+    name="fullName"
+    value={profile.fullName}
+    onChange={handleChange}
+    disabled={!isEditing}
+    placeholder="Enter your full name"
+    required
+  />
+</div>
             <div className="profile-field">
-              <label>Full Name</label>
-              <input
-                name="fullName"
-                value={profile.fullName}
-                onChange={handleChange}
-                disabled={!isEditing}
-                placeholder="Enter your full name"
-              />
-            </div>
-
-            <div className="profile-field">
-              <label>Email Address</label>
-              <input
-                type="email"
-                name="email"
-                value={profile.email}
-                onChange={handleChange}
-                disabled={!isEditing}
-                placeholder="Enter your email"
-              />
-            </div>
-
-            <div className="profile-field">
-              <label>Phone Number</label>
-              <input
-                name="phone"
-                value={profile.phone}
-                onChange={handleChange}
-                disabled={!isEditing}
-                placeholder="Enter your phone number"
-              />
-            </div>
+  <label>Email Address</label>
+  <input
+    type="email"
+    name="email"
+    value={profile.email}
+    onChange={handleChange}
+    disabled={!isEditing}
+    placeholder="Enter your email"
+    required
+  />
+</div>
+                <div className="profile-field">
+  <label>Phone Number</label>
+  <input
+    type="tel"
+    name="phone"
+    value={profile.phone}
+    onChange={handleChange}
+    disabled={!isEditing}
+    placeholder="Enter your 10-digit phone number"
+    pattern="[0-9]{10}"
+    maxLength={10}
+    required
+  />
+</div>
           </div>
         </section>
 
@@ -126,38 +153,45 @@ function Profile() {
 
           <div className="profile-grid">
             <div className="profile-field">
-              <label>Degree</label>
-              <input
-                name="degree"
-                value={profile.degree}
-                onChange={handleChange}
-                disabled={!isEditing}
-                placeholder="Enter your degree"
-              />
-            </div>
+  <label>Degree</label>
+  <input
+    type="text"
+    name="degree"
+    value={profile.degree}
+    onChange={handleChange}
+    disabled={!isEditing}
+    placeholder="Enter your degree"
+    required
+  />
+</div>
 
             <div className="profile-field">
-              <label>Department</label>
-              <input
-                name="department"
-                value={profile.department}
-                onChange={handleChange}
-                disabled={!isEditing}
-                placeholder="Enter your department"
-              />
-            </div>
+  <label>Department</label>
+  <input
+    type="text"
+    name="department"
+    value={profile.department}
+    onChange={handleChange}
+    disabled={!isEditing}
+    placeholder="Enter your department"
+    required
+  />
+</div>
 
             <div className="profile-field">
-              <label>Graduation Year</label>
-              <input
-                type="number"
-                name="graduationYear"
-                value={profile.graduationYear}
-                onChange={handleChange}
-                disabled={!isEditing}
-                placeholder="e.g. 2025"
-              />
-            </div>
+  <label>Graduation Year</label>
+  <input
+    type="number"
+    name="graduationYear"
+    value={profile.graduationYear}
+    onChange={handleChange}
+    disabled={!isEditing}
+    placeholder="e.g. 2025"
+    min="1950"
+    max={new Date().getFullYear() + 5}
+    required
+  />
+</div>
           </div>
         </section>
 
