@@ -103,3 +103,23 @@
     padding: 20px;
   }
 }
+
+.directory-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.directory-clear-button {
+  background: #e4f2ea;
+  color: #0c2c47;
+  border: 1px solid #97d3cd;
+  padding: 12px 24px;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.directory-clear-button:hover {
+  background: #97d3cd;
+}

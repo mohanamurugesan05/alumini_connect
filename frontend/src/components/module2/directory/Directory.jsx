@@ -8,9 +8,15 @@ function Directory() {
   const [graduationYear, setGraduationYear] = useState("");
 
   const handleSearch = (e) => {
-    e.preventDefault();
-    alert("Directory search will be connected to the backend later.");
-  };
+  e.preventDefault();
+  alert("Directory search will be connected to the backend later.");
+};
+
+const handleClear = () => {
+  setSearchTerm("");
+  setDepartment("");
+  setGraduationYear("");
+};
 
   return (
     <div className="directory-page">
@@ -59,9 +65,19 @@ function Directory() {
             </div>
           </div>
 
-          <button type="submit" className="directory-search-button">
-            Search Alumni
-          </button>
+          <div className="directory-actions">
+  <button type="submit" className="directory-search-button">
+    Search Alumni
+  </button>
+
+  <button
+    type="button"
+    className="directory-clear-button"
+    onClick={handleClear}
+  >
+    Clear Filters
+  </button>
+</div>
         </form>
       </section>
 
